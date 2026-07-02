@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CodeDoc Gen</title>
+
+<link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">⚙</div>
+  <h1>InstantDoc</h1>
+</header>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside>
+
+    <!-- Status -->
+    <div>
+      <div class="section-label">Status</div>
+      <div class="status" id="status">
+        <div class="dot" id="status-dot"></div>
+        <span id="status-text">Not ingested</span>
+      </div>
+    </div>
+
+    <!-- Ingest -->
+    <div>
+      <div class="section-label">1 — Point to your codebase</div>
+      <div class="field" style="margin-bottom:10px">
+        <label>Codebase path</label>
+        <input type="text" id="path-input"
+          placeholder="C:\Users\you\project" />
+      </div>
+      <button class="btn btn-primary" id="ingest-btn" onclick="ingest()">
+        <span>⬆</span> Index Codebase
+      </button>
+    </div>
+
+    <!-- Doc types -->
+    <div>
+      <div class="section-label">2 — Choose doc type</div>
+      <div class="doc-types">
+        <button class="doc-type active" onclick="selectType('readme', this)">
+          <div class="doc-icon" style="background:rgba(124,106,247,0.15)">📄</div>
+          <div class="doc-type-info">
+            <div class="doc-type-name">README</div>
+            <div class="doc-type-desc">Project overview & setup</div>
+          </div>
+        </button>
+        <button class="doc-type" onclick="selectType('docstring', this)">
+          <div class="doc-icon" style="background:rgba(79,209,197,0.12)">🔍</div>
+          <div class="doc-type-info">
+            <div class="doc-type-name">Docstrings</div>
+            <div class="doc-type-desc">Annotate functions & classes</div>
+          </div>
+        </button>
+        <button class="doc-type" onclick="selectType('api_reference', this)">
+          <div class="doc-icon" style="background:rgba(251,191,36,0.12)">📡</div>
+          <div class="doc-type-info">
+            <div class="doc-type-name">API Reference</div>
+            <div class="doc-type-desc">Endpoints & parameters</div>
+          </div>
+        </button>
+        <button class="doc-type" onclick="selectType('usage_guide', this)">
+          <div class="doc-icon" style="background:rgba(248,113,113,0.12)">📘</div>
+          <div class="doc-type-info">
+            <div class="doc-type-name">Usage Guide</div>
+            <div class="doc-type-desc">Examples & workflows</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Optional query -->
+    <div>
+      <div class="section-label">3 — Optional focus</div>
+      <div class="field" style="margin-bottom:10px">
+        <label>Custom query (optional)</label>
+        <input type="text" id="query-input"
+          placeholder="e.g. authentication routes" />
+      </div>
+      <button class="btn btn-primary" id="gen-btn" onclick="generate()">
+        <span>✦</span> Generate Docs
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- Output -->
+  <main>
+    <div class="output-bar">
+      <span class="output-title" id="output-title">Output</span>
+      <div class="output-actions">
+        <button class="btn btn-outline btn-sm" id="copy-btn" onclick="copyOutput()" disabled>Copy</button>
+        <button class="btn btn-outline btn-sm" id="save-btn" onclick="saveOutput()" disabled>Save .md</button>
+      </div>
+    </div>
+
+    <div class="output-body" id="output-body">
+      <div class="empty">
+        <div class="empty-icon">🗂</div>
+        <h2>No output yet</h2>
+        <p>Index your codebase first, then pick a doc type and hit Generate.</p>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+  <script src="/ui/script.js" defer></script>
+</body>
+</html>
