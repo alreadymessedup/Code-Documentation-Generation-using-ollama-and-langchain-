@@ -1,4 +1,4 @@
-# CodeDoc Gen 🤖
+# InstantDoc - Code Documentation Generator 🤖
 
 An AI-powered documentation generator that reads your codebase and automatically produces READMEs, docstrings, API references, and usage guides — running **100% locally** with no API keys or internet required.
 
@@ -250,24 +250,6 @@ chardet
 
 ---
 
-## Why local (Ollama) instead of OpenAI?
-
-| | OpenAI API | Ollama (local) |
-|---|---|---|
-| Cost | Pay per token | Free |
-| Internet | Required | Not required |
-| Privacy | Data sent to cloud | Stays on your machine |
-| Speed | Fast | Depends on your hardware |
-| Setup | Just an API key | Install Ollama + pull models |
-
----
-
-## Known limitations
-
-- Generation can be slow on CPU — a GPU speeds things up significantly
-- Very large codebases (10k+ files) should be pointed at a specific subfolder
-- `node_modules` and `venv` are excluded automatically but always double-check your input path
-- Re-indexing overwrites the previous ChromaDB store
 
 ---
 
